@@ -21,7 +21,9 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          gradle assembleDebug --stacktrace > build.log 2>&1 || {
+          gradle wrapper --gradle-version 8.6
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace > build.log 2>&1 || {
             grep -E "FAILURE:|What went wrong|Caused by:|Execution failed|error:|status code" build.log | tail -n 20
             exit 1
           }
